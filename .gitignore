@@ -90,3 +90,14 @@ gradio_cached_examples/
 
 # Logs
 *.log
+
+# Vercel
+.vercel
+
+# Exclude large directories from deployment
+MemoryLaneHK/
+kiddrawai/
+MultiModal_LLamaLesson/
+Experiment/
+*.pptx
+*.gif
