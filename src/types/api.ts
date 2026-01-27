@@ -1,4 +1,4 @@
-export type AIProvider = 'llama' | 'gemini';
+export type AIProvider = 'ollama' | 'gemini';
 
 export interface LlamaMessage {
   role: 'user' | 'assistant';

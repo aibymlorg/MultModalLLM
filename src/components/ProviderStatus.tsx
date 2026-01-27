@@ -46,7 +46,7 @@ export default function ProviderStatus({ currentProvider, onProviderChange }: Pr
   const availableProviders = providerInfo.providers.filter(p => p.available);
   const getProviderDisplayName = (provider: string) => {
     switch (provider) {
-      case 'llama': return 'Llama 3.2';
+      case 'ollama': return 'Qwen3-VL (Ollama)';
       case 'gemini': return 'Gemini 1.5';
       default: return provider;
     }
@@ -54,7 +54,7 @@ export default function ProviderStatus({ currentProvider, onProviderChange }: Pr
 
   const getProviderColor = (provider: string) => {
     switch (provider) {
-      case 'llama': return 'text-blue-600';
+      case 'ollama': return 'text-purple-600';
       case 'gemini': return 'text-green-600';
       default: return 'text-gray-600';
     }
@@ -65,7 +65,7 @@ export default function ProviderStatus({ currentProvider, onProviderChange }: Pr
       {/* Current Provider Status */}
       {currentProvider && (
         <div className="flex items-center gap-2">
-          <div className={`w-2 h-2 rounded-full ${currentProvider === 'llama' ? 'bg-blue-500' : 'bg-green-500'}`}></div>
+          <div className={`w-2 h-2 rounded-full ${currentProvider === 'ollama' ? 'bg-purple-500' : 'bg-green-500'}`}></div>
           <span className="text-gray-600">Using:</span>
           <span className={`font-medium ${getProviderColor(currentProvider)}`}>
             {getProviderDisplayName(currentProvider)}

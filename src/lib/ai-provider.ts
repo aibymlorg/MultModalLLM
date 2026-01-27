@@ -1,18 +1,14 @@
 import { AIProvider, AIProviderConfig } from '@/types/api';
-import { callLlama, analyzeWithImage as analyzeWithImageLlama, followUpAnalysis as followUpAnalysisLlama } from './llama';
+import { callOllama, analyzeWithImageOllama, followUpAnalysisOllama, isOllamaAvailable } from './ollama';
 import { callGemini, analyzeWithImageGemini, followUpAnalysisGemini, isGeminiAvailable } from './gemini';
-
-function isLlamaAvailable(): boolean {
-  return !!(process.env.TOGETHER_API_KEY);
-}
 
 export function getAvailableProviders(): AIProviderConfig[] {
   const providers: AIProviderConfig[] = [];
 
-  if (isLlamaAvailable()) {
-    providers.push({ name: 'llama', available: true });
+  if (isOllamaAvailable()) {
+    providers.push({ name: 'ollama', available: true });
   } else {
-    providers.push({ name: 'llama', available: false, error: 'TOGETHER_API_KEY not configured' });
+    providers.push({ name: 'ollama', available: false, error: 'OLLAMA_API_KEY not configured' });
   }
 
   if (isGeminiAvailable()) {
@@ -25,7 +21,7 @@ export function getAvailableProviders(): AIProviderConfig[] {
 }
 
 export function getProviderPriority(): AIProvider[] {
-  const priority = process.env.AI_PROVIDER_PRIORITY || 'llama,gemini';
+  const priority = process.env.AI_PROVIDER_PRIORITY || 'gemini,ollama';
   return priority.split(',').map(p => p.trim() as AIProvider);
 }
 
@@ -47,7 +43,7 @@ export function selectProvider(preferredProvider?: AIProvider): AIProvider {
     }
   }
 
-  throw new Error('No AI providers are available. Please configure TOGETHER_API_KEY or GEMINI_API_KEY.');
+  throw new Error('No AI providers are available. Please configure OLLAMA_API_KEY or GEMINI_API_KEY.');
 }
 
 export async function analyzeWithImage(
@@ -64,7 +60,7 @@ export async function analyzeWithImage(
     if (provider === 'gemini') {
       result = await analyzeWithImageGemini(prompt, imageBase64);
     } else {
-      result = await analyzeWithImageLlama(prompt, imageBase64, modelSize);
+      result = await analyzeWithImageOllama(prompt, imageBase64, modelSize);
     }
 
     return { result, provider };
@@ -84,7 +80,7 @@ export async function analyzeWithImage(
           if (fallbackProvider === 'gemini') {
             result = await analyzeWithImageGemini(prompt, imageBase64);
           } else {
-            result = await analyzeWithImageLlama(prompt, imageBase64, modelSize);
+            result = await analyzeWithImageOllama(prompt, imageBase64, modelSize);
           }
 
           return { result, provider: fallbackProvider };
@@ -115,7 +111,7 @@ export async function followUpAnalysis(
     if (provider === 'gemini') {
       result = await followUpAnalysisGemini(initialPrompt, imageBase64, initialResult, followUpPrompt);
     } else {
-      result = await followUpAnalysisLlama(initialPrompt, imageBase64, initialResult, followUpPrompt, modelSize);
+      result = await followUpAnalysisOllama(initialPrompt, imageBase64, initialResult, followUpPrompt, modelSize);
     }
 
     return { result, provider };
@@ -135,7 +131,7 @@ export async function followUpAnalysis(
           if (fallbackProvider === 'gemini') {
             result = await followUpAnalysisGemini(initialPrompt, imageBase64, initialResult, followUpPrompt);
           } else {
-            result = await followUpAnalysisLlama(initialPrompt, imageBase64, initialResult, followUpPrompt, modelSize);
+            result = await followUpAnalysisOllama(initialPrompt, imageBase64, initialResult, followUpPrompt, modelSize);
           }
 
           return { result, provider: fallbackProvider };
@@ -163,7 +159,7 @@ export async function callAI(
       result = await callGemini(prompt);
     } else {
       const messages = [{ role: 'user' as const, content: prompt }];
-      result = await callLlama(messages);
+      result = await callOllama(messages);
     }
 
     return { result, provider };
@@ -184,7 +180,7 @@ export async function callAI(
             result = await callGemini(prompt);
           } else {
             const messages = [{ role: 'user' as const, content: prompt }];
-            result = await callLlama(messages);
+            result = await callOllama(messages);
           }
 
           return { result, provider: fallbackProvider };

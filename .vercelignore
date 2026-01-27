@@ -1,0 +1,17 @@
+# Ignore other project directories that shouldn't be included in Next.js build
+kiddrawai/
+MemoryLaneHK/
+MultiModal_LLamaLesson/
+Experiment/
+
+# Ignore Python files
+*.py
+requirements.txt
+
+# Ignore extra TypeScript files not part of this Next.js project
+**/drawing-app.tsx
+**/drawing-canvas.tsx
+
+# Development files
+.env.local
+.env.example
