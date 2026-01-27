@@ -11,29 +11,31 @@ if (GEMINI_API_KEY) {
 export async function callGemini(
   prompt: string,
   imageBase64?: string,
-  model: string = 'gemini-1.5-pro'
+  model: string = 'gemini-pro'
 ): Promise<string> {
   if (!genAI || !GEMINI_API_KEY) {
     throw new Error('Gemini API key is not configured');
   }
 
-  const generativeModel = genAI.getGenerativeModel({ model });
-
-  const parts: Part[] = [{ text: prompt }];
-
-  if (imageBase64) {
-    const base64Data = imageBase64.replace(/^data:image\/[a-z]+;base64,/, '');
-    const mimeType = imageBase64.match(/data:([a-zA-Z0-9]+\/[a-zA-Z0-9-.+]+)/)?.[1] || 'image/jpeg';
-    
-    parts.push({
-      inlineData: {
-        mimeType,
-        data: base64Data
-      }
-    });
-  }
-
   try {
+    // Use gemini-pro-vision for image analysis, gemini-pro for text-only
+    const modelName = imageBase64 ? 'gemini-pro-vision' : 'gemini-pro';
+    const generativeModel = genAI.getGenerativeModel({ model: modelName });
+
+    const parts: Part[] = [{ text: prompt }];
+
+    if (imageBase64) {
+      const base64Data = imageBase64.replace(/^data:image\/[a-z]+;base64,/, '');
+      const mimeType = imageBase64.match(/data:([a-zA-Z0-9]+\/[a-zA-Z0-9-.+]+)/)?.[1] || 'image/jpeg';
+      
+      parts.push({
+        inlineData: {
+          mimeType,
+          data: base64Data
+        }
+      });
+    }
+
     const result = await generativeModel.generateContent(parts);
     const response = await result.response;
     return response.text();
