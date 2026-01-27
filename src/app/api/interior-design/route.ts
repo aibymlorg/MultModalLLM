@@ -37,7 +37,10 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Interior design analysis error:', error);
     return NextResponse.json(
-      { error: 'Failed to analyze interior design' },
+      { 
+        error: 'Failed to analyze interior design',
+        details: error instanceof Error ? error.message : 'Unknown error'
+      },
       { status: 500 }
     );
   }

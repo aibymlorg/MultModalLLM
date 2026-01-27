@@ -70,5 +70,5 @@ Please answer the follow-up question based on the image and the previous analysi
 }
 
 export function isGeminiAvailable(): boolean {
-  return !!(GEMINI_API_KEY && genAI);
+  return !!(GEMINI_API_KEY && GEMINI_API_KEY !== 'your_gemini_api_key_here' && genAI);
 }
