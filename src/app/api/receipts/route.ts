@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
 
     const results = [];
     let totalResponse = '';
-    let usedProvider: AIProvider = 'llama';
+    let usedProvider: AIProvider = 'ollama';
 
     for (const image of images) {
       const response = await analyzeWithImage(
