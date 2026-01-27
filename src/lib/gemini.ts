@@ -18,9 +18,10 @@ export async function callGemini(
   }
 
   try {
-    // Use gemini-pro-vision for image analysis, gemini-pro for text-only
-    const modelName = imageBase64 ? 'gemini-pro-vision' : 'gemini-pro';
-    const generativeModel = genAI.getGenerativeModel({ model: modelName });
+    // Use gemini-1.5-flash for both text and vision tasks
+    const generativeModel = genAI.getGenerativeModel({ 
+      model: 'gemini-1.5-flash'
+    });
 
     const parts: Part[] = [{ text: prompt }];
 

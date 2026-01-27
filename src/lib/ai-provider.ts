@@ -43,7 +43,7 @@ export function selectProvider(preferredProvider?: AIProvider): AIProvider {
     }
   }
 
-  throw new Error('No AI providers are available. Please configure OLLAMA_API_KEY or GEMINI_API_KEY.');
+  throw new Error('No AI providers are available. Please configure OLLAMA_API_KEY or GEMINI_API_KEY with valid API keys (not placeholder values).');
 }
 
 export async function analyzeWithImage(
