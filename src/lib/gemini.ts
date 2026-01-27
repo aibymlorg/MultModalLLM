@@ -11,7 +11,7 @@ if (GEMINI_API_KEY) {
 export async function callGemini(
   prompt: string,
   imageBase64?: string,
-  model: string = 'gemini-1.5-flash'
+  model: string = 'gemini-1.5-pro'
 ): Promise<string> {
   if (!genAI || !GEMINI_API_KEY) {
     throw new Error('Gemini API key is not configured');
